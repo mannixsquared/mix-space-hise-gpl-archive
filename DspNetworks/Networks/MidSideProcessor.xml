@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Network ID="MidSideProcessor" Version="0.0.0" CompileChannelAmount="4">
+  <Node FactoryPath="container.chain" ID="MidSideProcessor" Bypassed="0"
+        ShowParameters="1" Name="MidSideProcessor">
+    <Nodes>
+      <Node ID="mid_side1" FactoryPath="container.chain" Bypassed="0" ShowParameters="1"
+            Name="mid_side1">
+        <Nodes>
+          <Node ID="multi" FactoryPath="container.multi" Bypassed="0" Name="multi">
+            <Nodes>
+              <Node ID="chain" FactoryPath="container.chain" Bypassed="0" Name="chain">
+                <Nodes>
+                  <Node ID="ms_encode" FactoryPath="routing.ms_encode" Bypassed="0" Name="ms_encode">
+                    <Parameters/>
+                  </Node>
+                  <Node ID="xfader1" FactoryPath="control.xfader" Bypassed="0" Name="xfader1">
+                    <Properties>
+                      <Property ID="NumParameters" Value="2"/>
+                      <Property ID="Mode" Value="Overlap"/>
+                    </Properties>
+                    <SwitchTargets>
+                      <SwitchTarget>
+                        <Connections>
+                          <Connection NodeId="blend1" ParameterId="Alpha"/>
+                        </Connections>
+                      </SwitchTarget>
+                      <SwitchTarget>
+                        <Connections>
+                          <Connection NodeId="blend2" ParameterId="Alpha"/>
+                        </Connections>
+                      </SwitchTarget>
+                    </SwitchTargets>
+                    <Parameters>
+                      <Parameter MinValue="0.0" MaxValue="1.0" ID="Value" Automated="1" DefaultValue="0.5"/>
+                    </Parameters>
+                  </Node>
+                  <Node ID="ms_splitter" FactoryPath="container.multi" Bypassed="0" ShowParameters="0"
+                        Name="ms_splitter">
+                    <Nodes>
+                      <Node ID="mid_chain" FactoryPath="container.chain" Bypassed="0" ShowParameters="0"
+                            Name="mid_chain">
+                        <Nodes>
+                          <Node ID="sidechain" FactoryPath="container.sidechain" Bypassed="0"
+                                ShowParameters="0" Name="sidechain">
+                            <Nodes>
+                              <Node ID="multi2" FactoryPath="container.multi" Bypassed="0" Name="multi2">
+                                <Nodes>
+                                  <Node ID="blend1" FactoryPath="control.blend" Bypassed="0" Name="blend1">
+                                    <Parameters>
+                                      <Parameter MinValue="0.0" MaxValue="1.0" ID="Alpha" Automated="1"/>
+                                      <Parameter MinValue="0.0" MaxValue="1.0" ID="Value1" Value="1.0" DefaultValue="0.0"/>
+                                      <Parameter MinValue="1.0" MaxValue="32.0" ID="Value2" Automated="1"/>
+                                    </Parameters>
+                                    <ModulationTargets>
+                                      <Connection NodeId="CloneWrapper" ParameterId="Ratio"/>
+                                    </ModulationTargets>
+                                  </Node>
+                                  <Node ID="receive" FactoryPath="routing.receive" Bypassed="0" Name="receive">
+                                    <Parameters>
+                                      <Parameter MinValue="0.0" MaxValue="1.0" ID="Feedback" Value="1.0"/>
+                                    </Parameters>
+                                  </Node>
+                                </Nodes>
+                                <Parameters/>
+                              </Node>
+                              <Node ID="CloneWrapper" FactoryPath="project.CloneWrapper" Bypassed="0"
+                                    Name="CloneWrapper">
+                                <Parameters>
+                                  <Parameter MinValue="-100.0" MaxValue="0.0" ID="Threshold" DefaultValue="1.0"
+                                             Automated="1"/>
+                                  <Parameter MinValue="1.0" MaxValue="32.0" ID="Ratio" DefaultValue="1.0"
+                                             Automated="1"/>
+                                  <Parameter MinValue="1.0" MaxValue="300.0" ID="Attack" DefaultValue="1.0"
+                                             Automated="1"/>
+                                  <Parameter MinValue="1.0" MaxValue="300.0" ID="Release" DefaultValue="1.0"
+                                             Automated="1"/>
+                                  <Parameter MinValue="0.0" MaxValue="1.0" ID="Smoothing" DefaultValue="1.0"
+                                             Automated="1"/>
+                                </Parameters>
+                                <ComplexData>
+                                  <Filters>
+                                    <Filter Index="0"/>
+                                  </Filters>
+                                </ComplexData>
+                              </Node>
+                            </Nodes>
+                            <Parameters/>
+                          </Node>
+                        </Nodes>
+                        <Parameters/>
+                      </Node>
+                      <Node ID="side_chain" FactoryPath="container.chain" Bypassed="0" ShowParameters="0"
+                            Name="side_chain">
+                        <Nodes>
+                          <Node ID="sidechain1" FactoryPath="container.sidechain" Bypassed="0"
+                                ShowParameters="0" Name="sidechain1">
+                            <Nodes>
+                              <Node ID="multi3" FactoryPath="container.multi" Bypassed="0" Name="multi3">
+                                <Nodes>
+                                  <Node ID="blend2" FactoryPath="control.blend" Bypassed="0" Name="blend2">
+                                    <Parameters>
+                                      <Parameter MinValue="0.0" MaxValue="1.0" ID="Alpha" Automated="1"/>
+                                      <Parameter MinValue="0.0" MaxValue="1.0" ID="Value1" Value="1.0" DefaultValue="0.0"/>
+                                      <Parameter MinValue="1.0" MaxValue="32.0" ID="Value2" Automated="1"/>
+                                    </Parameters>
+                                    <ModulationTargets>
+                                      <Connection NodeId="CloneWrapper1" ParameterId="Ratio"/>
+                                    </ModulationTargets>
+                                  </Node>
+                                  <Node ID="receive1" FactoryPath="routing.receive" Bypassed="0" Name="receive1">
+                                    <Parameters>
+                                      <Parameter MinValue="0.0" MaxValue="1.0" ID="Feedback" Value="1.0"/>
+                                    </Parameters>
+                                  </Node>
+                                </Nodes>
+                                <Parameters/>
+                              </Node>
+                              <Node ID="CloneWrapper1" FactoryPath="project.CloneWrapper" Bypassed="0"
+                                    Name="CloneWrapper1">
+                                <Parameters>
+                                  <Parameter MinValue="-100.0" MaxValue="0.0" ID="Threshold" DefaultValue="1.0"
+                                             Automated="1"/>
+                                  <Parameter MinValue="1.0" MaxValue="32.0" ID="Ratio" DefaultValue="1.0"
+                                             Automated="1"/>
+                                  <Parameter MinValue="1.0" MaxValue="300.0" ID="Attack" DefaultValue="1.0"
+                                             Automated="1"/>
+                                  <Parameter MinValue="1.0" MaxValue="300.0" ID="Release" DefaultValue="1.0"
+                                             Automated="1"/>
+                                  <Parameter MinValue="0.0" MaxValue="1.0" ID="Smoothing" DefaultValue="1.0"
+                                             Automated="1"/>
+                                </Parameters>
+                                <ComplexData>
+                                  <Filters>
+                                    <Filter Index="1"/>
+                                  </Filters>
+                                </ComplexData>
+                              </Node>
+                            </Nodes>
+                            <Parameters/>
+                          </Node>
+                        </Nodes>
+                        <Parameters/>
+                      </Node>
+                    </Nodes>
+                    <Parameters/>
+                  </Node>
+                  <Node ID="ms_decode" FactoryPath="routing.ms_decode" Bypassed="0" Name="ms_decode">
+                    <Parameters/>
+                  </Node>
+                </Nodes>
+                <Parameters/>
+              </Node>
+              <Node ID="chain1" FactoryPath="container.chain" Bypassed="0" Name="chain1">
+                <Nodes>
+                  <Node ID="ms_encode1" FactoryPath="routing.ms_encode" Bypassed="0"
+                        Name="ms_encode1">
+                    <Parameters/>
+                  </Node>
+                  <Node ID="multi1" FactoryPath="container.multi" Bypassed="0" Name="multi1">
+                    <Nodes>
+                      <Node ID="send1" FactoryPath="routing.send" Bypassed="0" Name="send1">
+                        <Properties>
+                          <Property ID="Connection" Value="receive"/>
+                        </Properties>
+                        <Parameters/>
+                      </Node>
+                      <Node ID="send2" FactoryPath="routing.send" Bypassed="0" Name="send2">
+                        <Properties>
+                          <Property ID="Connection" Value="receive1"/>
+                        </Properties>
+                        <Parameters/>
+                      </Node>
+                    </Nodes>
+                    <Parameters/>
+                  </Node>
+                  <Node ID="ms_decode2" FactoryPath="routing.ms_decode" Bypassed="0"
+                        Name="ms_decode2">
+                    <Parameters/>
+                  </Node>
+                </Nodes>
+                <Parameters/>
+              </Node>
+            </Nodes>
+            <Parameters/>
+          </Node>
+        </Nodes>
+        <Parameters>
+          <Parameter ID="Threshold" MinValue="-100.0" MaxValue="0.0" Automated="1">
+            <Connections>
+              <Connection NodeId="CloneWrapper" ParameterId="Threshold"/>
+              <Connection NodeId="CloneWrapper1" ParameterId="Threshold"/>
+            </Connections>
+          </Parameter>
+          <Parameter ID="Ratio" MinValue="1.0" MaxValue="32.0" DefaultValue="1.0"
+                     Automated="1">
+            <Connections>
+              <Connection NodeId="blend2" ParameterId="Value2"/>
+              <Connection NodeId="blend1" ParameterId="Value2"/>
+            </Connections>
+          </Parameter>
+          <Parameter ID="Attack" MinValue="1.0" MaxValue="300.0" SkewFactor="0.3868528008460999"
+                     Automated="1">
+            <Connections>
+              <Connection NodeId="CloneWrapper" ParameterId="Attack"/>
+              <Connection NodeId="CloneWrapper1" ParameterId="Attack"/>
+            </Connections>
+          </Parameter>
+          <Parameter ID="Release" MinValue="1.0" MaxValue="300.0" SkewFactor="1" Automated="1"
+                     DefaultValue="1">
+            <Connections>
+              <Connection NodeId="CloneWrapper" ParameterId="Release"/>
+              <Connection NodeId="CloneWrapper1" ParameterId="Release"/>
+            </Connections>
+          </Parameter>
+          <Parameter ID="Smoothing" MinValue="0.0" MaxValue="1.0" SkewFactor="0.3010300099849701"
+                     Automated="1">
+            <Connections>
+              <Connection NodeId="CloneWrapper" ParameterId="Smoothing"/>
+              <Connection NodeId="CloneWrapper1" ParameterId="Smoothing"/>
+            </Connections>
+          </Parameter>
+          <Parameter ID="MidSide" MinValue="5.551115123125783e-17" MaxValue="1.0"
+                     Automated="1" DefaultValue="0.5">
+            <Connections>
+              <Connection NodeId="xfader1" ParameterId="Value"/>
+            </Connections>
+          </Parameter>
+        </Parameters>
+      </Node>
+    </Nodes>
+    <Parameters>
+      <Parameter ID="Threshold" MinValue="-100.0" MaxValue="0.0" SkewFactor="5.422270774841309"
+                 Value="-4.999998569488525" DefaultValue="1.0">
+        <Connections>
+          <Connection NodeId="mid_side1" ParameterId="Threshold"/>
+        </Connections>
+      </Parameter>
+      <Parameter ID="Ratio" MinValue="1.0" MaxValue="32.0" Value="2.0" DefaultValue="1.0">
+        <Connections>
+          <Connection NodeId="mid_side1" ParameterId="Ratio"/>
+        </Connections>
+      </Parameter>
+      <Parameter ID="Attack" MinValue="0.0" MaxValue="300.0" SkewFactor="0.3868528008460999"
+                 Value="10.0" DefaultValue="1.0">
+        <Connections>
+          <Connection NodeId="mid_side1" ParameterId="Attack"/>
+        </Connections>
+      </Parameter>
+      <Parameter ID="Release" MinValue="0.0" MaxValue="300.0" SkewFactor="0.2037950456142426"
+                 Value="50.0" DefaultValue="1.0">
+        <Connections>
+          <Connection NodeId="mid_side1" ParameterId="Release"/>
+        </Connections>
+      </Parameter>
+      <Parameter ID="Smoothing" MinValue="0.0" MaxValue="1.0" SkewFactor="0.3010300099849701"
+                 Value="0.1000000014901161" DefaultValue="1.0">
+        <Connections>
+          <Connection NodeId="mid_side1" ParameterId="Smoothing"/>
+        </Connections>
+      </Parameter>
+      <Parameter ID="MidSide" MinValue="5.551115123125783e-17" MaxValue="1.0"
+                 Value="0.5">
+        <Connections>
+          <Connection NodeId="mid_side1" ParameterId="MidSide"/>
+        </Connections>
+      </Parameter>
+    </Parameters>
+  </Node>
+</Network>

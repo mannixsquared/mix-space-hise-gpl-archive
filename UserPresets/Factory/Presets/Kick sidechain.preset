@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Preset Version="1.0.0">
+  <Content Processor="Interface">
+    <Control type="ScriptSlider" id="Threshold" value="-23.99999809265137"/>
+    <Control type="ScriptSlider" id="Ratio" value="4.0"/>
+    <Control type="ScriptSlider" id="Attack" value="0.0"/>
+    <Control type="ScriptSlider" id="Release" value="30.0"/>
+    <Control type="ScriptSlider" id="Smoothing" value="0.0"/>
+    <Control type="ScriptSlider" id="MidSide" value="0.5"/>
+  </Content>
+  <MidiAutomation/>
+  <MPEData Enabled="0"/>
+</Preset>

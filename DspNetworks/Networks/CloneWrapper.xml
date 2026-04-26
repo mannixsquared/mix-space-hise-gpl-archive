@@ -1,0 +1,519 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Network ID="CloneWrapper" Version="0.0.0" AllowCompilation="1">
+  <Node FactoryPath="container.chain" ID="CloneWrapper" Bypassed="0"
+        Name="CloneWrapper" ShowParameters="1">
+    <Nodes>
+      <Node ID="clone_cable" FactoryPath="control.clone_cable" Bypassed="0"
+            Name="clone_cable">
+        <Properties>
+          <Property ID="Mode" Value="Spread"/>
+        </Properties>
+        <ModulationTargets>
+          <Connection NodeId="DynamicEQ" ParameterId="Frequency"/>
+        </ModulationTargets>
+        <Parameters>
+          <Parameter MinValue="1.0" MaxValue="16.0" StepSize="1.0" ID="NumClones"
+                     Value="16.0" DefaultValue="1.0"/>
+          <Parameter MinValue="0.0" MaxValue="1.0" ID="Value" Value="1.0" DefaultValue="0.0"/>
+          <Parameter MinValue="0.0" MaxValue="1.0" ID="Gamma" Value="0.0"/>
+        </Parameters>
+      </Node>
+      <Node ID="clone_forward" FactoryPath="control.clone_forward" Bypassed="0"
+            Name="clone_forward" Folded="1">
+        <ModulationTargets>
+          <Connection NodeId="DynamicEQ" ParameterId="Threshold"/>
+        </ModulationTargets>
+        <Parameters>
+          <Parameter MinValue="1.0" MaxValue="16.0" StepSize="1.0" ID="NumClones"
+                     Value="16.0" DefaultValue="1.0"/>
+          <Parameter MinValue="-100.0" MaxValue="0.0" ID="Value" Automated="1" SkewFactor="5.422270774841309"/>
+        </Parameters>
+      </Node>
+      <Node ID="clone_forward4" FactoryPath="control.clone_forward" Bypassed="0"
+            Name="clone_forward" Folded="1">
+        <ModulationTargets>
+          <Connection NodeId="DynamicEQ" ParameterId="Ratio"/>
+        </ModulationTargets>
+        <Parameters>
+          <Parameter MinValue="1.0" MaxValue="16.0" StepSize="1.0" ID="NumClones"
+                     Value="16.0" DefaultValue="1.0"/>
+          <Parameter MinValue="1.0" MaxValue="32.0" ID="Value" Automated="1"/>
+        </Parameters>
+      </Node>
+      <Node ID="clone_forward3" FactoryPath="control.clone_forward" Bypassed="0"
+            Name="clone_forward" Folded="1">
+        <ModulationTargets>
+          <Connection NodeId="DynamicEQ" ParameterId="Attack"/>
+        </ModulationTargets>
+        <Parameters>
+          <Parameter MinValue="1.0" MaxValue="16.0" StepSize="1.0" ID="NumClones"
+                     Value="16.0" DefaultValue="1.0"/>
+          <Parameter MinValue="0.0" MaxValue="250.0" ID="Value" Automated="1" SkewFactor="0.3868528008460999"/>
+        </Parameters>
+      </Node>
+      <Node ID="clone_forward2" FactoryPath="control.clone_forward" Bypassed="0"
+            Name="clone_forward" Folded="1">
+        <ModulationTargets>
+          <Connection NodeId="DynamicEQ" ParameterId="Release"/>
+        </ModulationTargets>
+        <Parameters>
+          <Parameter MinValue="1.0" MaxValue="16.0" StepSize="1.0" ID="NumClones"
+                     Value="16.0" DefaultValue="1.0"/>
+          <Parameter MinValue="0.0" MaxValue="300.0" ID="Value" Automated="1"/>
+        </Parameters>
+      </Node>
+      <Node ID="clone_forward1" FactoryPath="control.clone_forward" Bypassed="0"
+            Name="clone_forward" Folded="1">
+        <ModulationTargets>
+          <Connection NodeId="DynamicEQ" ParameterId="Smoothing"/>
+        </ModulationTargets>
+        <Parameters>
+          <Parameter MinValue="1.0" MaxValue="16.0" StepSize="1.0" ID="NumClones"
+                     Value="16.0" DefaultValue="1.0"/>
+          <Parameter MinValue="0.0" MaxValue="1.0" ID="Value" Automated="1"/>
+        </Parameters>
+      </Node>
+      <Node ID="clone" FactoryPath="container.clone" Bypassed="0" Name="clone"
+            ShowClones="0" ShowParameters="1">
+        <Nodes>
+          <Node ID="clone_child" FactoryPath="container.chain" Bypassed="0" Name="clone_child"
+                NodeColour="4287927444">
+            <Nodes>
+              <Node ID="DynamicEQ" FactoryPath="project.DynamicEQ" Bypassed="0" Name="DynamicEQ">
+                <Parameters>
+                  <Parameter MinValue="-100.0" MaxValue="0.0" SkewFactor="5.422270774841309"
+                             ID="Threshold" DefaultValue="-53.97529983520508" Automated="1"/>
+                  <Parameter MinValue="1.0" MaxValue="32.0" ID="Ratio" DefaultValue="1" Automated="1"/>
+                  <Parameter MinValue="0.0" MaxValue="250.0" SkewFactor="0.3868528008460999"
+                             ID="Attack" DefaultValue="10.0" Automated="1"/>
+                  <Parameter MinValue="0.0" MaxValue="300.0" ID="Release" DefaultValue="50.0"
+                             Automated="1"/>
+                  <Parameter MinValue="0.0" MaxValue="1.0" ID="Smoothing" DefaultValue="0.0"
+                             Automated="1"/>
+                  <Parameter MinValue="20.0" MaxValue="10000.0" ID="Frequency" DefaultValue="20"
+                             Automated="1" SkewFactor="0.5"/>
+                </Parameters>
+                <ComplexData>
+                  <Filters>
+                    <Filter Index="0"/>
+                  </Filters>
+                </ComplexData>
+              </Node>
+            </Nodes>
+            <Parameters/>
+          </Node>
+          <Node ID="clone_child1" FactoryPath="container.chain" Bypassed="0"
+                Name="clone_child" NodeColour="4287927444">
+            <Nodes>
+              <Node ID="DynamicEQ1" FactoryPath="project.DynamicEQ" Bypassed="0"
+                    Name="DynamicEQ">
+                <Parameters>
+                  <Parameter MinValue="-100.0" MaxValue="0.0" SkewFactor="5.422270774841309"
+                             ID="Threshold" DefaultValue="-53.97529983520508"/>
+                  <Parameter MinValue="1.0" MaxValue="32.0" ID="Ratio" DefaultValue="1"/>
+                  <Parameter MinValue="0.0" MaxValue="250.0" SkewFactor="0.3868528008460999"
+                             ID="Attack" DefaultValue="10.0"/>
+                  <Parameter MinValue="0.0" MaxValue="300.0" ID="Release" DefaultValue="50.0"/>
+                  <Parameter MinValue="0.0" MaxValue="1.0" ID="Smoothing" DefaultValue="0.0"/>
+                  <Parameter MinValue="20.0" MaxValue="10000.0" ID="Frequency" DefaultValue="0.4902499914169312"
+                             Automated="1" SkewFactor="0.5"/>
+                </Parameters>
+                <ComplexData>
+                  <Filters>
+                    <Filter Index="0"/>
+                  </Filters>
+                </ComplexData>
+              </Node>
+            </Nodes>
+            <Parameters/>
+          </Node>
+          <Node ID="clone_child2" FactoryPath="container.chain" Bypassed="0"
+                Name="clone_child" NodeColour="4287927444">
+            <Nodes>
+              <Node ID="DynamicEQ2" FactoryPath="project.DynamicEQ" Bypassed="0"
+                    Name="DynamicEQ">
+                <Parameters>
+                  <Parameter MinValue="-100.0" MaxValue="0.0" SkewFactor="5.422270774841309"
+                             ID="Threshold" DefaultValue="-53.97529983520508"/>
+                  <Parameter MinValue="1.0" MaxValue="32.0" ID="Ratio" DefaultValue="1"/>
+                  <Parameter MinValue="0.0" MaxValue="250.0" SkewFactor="0.3868528008460999"
+                             ID="Attack" DefaultValue="10.0"/>
+                  <Parameter MinValue="0.0" MaxValue="300.0" ID="Release" DefaultValue="50.0"/>
+                  <Parameter MinValue="0.0" MaxValue="1.0" ID="Smoothing" DefaultValue="0.0"/>
+                  <Parameter MinValue="20.0" MaxValue="10000.0" ID="Frequency" DefaultValue="0.4902499914169312"
+                             Automated="1" SkewFactor="0.5"/>
+                </Parameters>
+                <ComplexData>
+                  <Filters>
+                    <Filter Index="0"/>
+                  </Filters>
+                </ComplexData>
+              </Node>
+            </Nodes>
+            <Parameters/>
+          </Node>
+          <Node ID="clone_child3" FactoryPath="container.chain" Bypassed="0"
+                Name="clone_child" NodeColour="4287927444">
+            <Nodes>
+              <Node ID="DynamicEQ3" FactoryPath="project.DynamicEQ" Bypassed="0"
+                    Name="DynamicEQ">
+                <Parameters>
+                  <Parameter MinValue="-100.0" MaxValue="0.0" SkewFactor="5.422270774841309"
+                             ID="Threshold" DefaultValue="-53.97529983520508"/>
+                  <Parameter MinValue="1.0" MaxValue="32.0" ID="Ratio" DefaultValue="1"/>
+                  <Parameter MinValue="0.0" MaxValue="250.0" SkewFactor="0.3868528008460999"
+                             ID="Attack" DefaultValue="10.0"/>
+                  <Parameter MinValue="0.0" MaxValue="300.0" ID="Release" DefaultValue="50.0"/>
+                  <Parameter MinValue="0.0" MaxValue="1.0" ID="Smoothing" DefaultValue="0.0"/>
+                  <Parameter MinValue="20.0" MaxValue="10000.0" ID="Frequency" DefaultValue="0.4902499914169312"
+                             Automated="1" SkewFactor="0.5"/>
+                </Parameters>
+                <ComplexData>
+                  <Filters>
+                    <Filter Index="0"/>
+                  </Filters>
+                </ComplexData>
+              </Node>
+            </Nodes>
+            <Parameters/>
+          </Node>
+          <Node ID="clone_child4" FactoryPath="container.chain" Bypassed="0"
+                Name="clone_child" NodeColour="4287927444">
+            <Nodes>
+              <Node ID="DynamicEQ4" FactoryPath="project.DynamicEQ" Bypassed="0"
+                    Name="DynamicEQ">
+                <Parameters>
+                  <Parameter MinValue="-100.0" MaxValue="0.0" SkewFactor="5.422270774841309"
+                             ID="Threshold" DefaultValue="-53.97529983520508"/>
+                  <Parameter MinValue="1.0" MaxValue="32.0" ID="Ratio" DefaultValue="1"/>
+                  <Parameter MinValue="0.0" MaxValue="250.0" SkewFactor="0.3868528008460999"
+                             ID="Attack" DefaultValue="10.0"/>
+                  <Parameter MinValue="0.0" MaxValue="300.0" ID="Release" DefaultValue="50.0"/>
+                  <Parameter MinValue="0.0" MaxValue="1.0" ID="Smoothing" DefaultValue="0.0"/>
+                  <Parameter MinValue="20.0" MaxValue="10000.0" ID="Frequency" DefaultValue="0.4902499914169312"
+                             Automated="1" SkewFactor="0.5"/>
+                </Parameters>
+                <ComplexData>
+                  <Filters>
+                    <Filter Index="0"/>
+                  </Filters>
+                </ComplexData>
+              </Node>
+            </Nodes>
+            <Parameters/>
+          </Node>
+          <Node ID="clone_child5" FactoryPath="container.chain" Bypassed="0"
+                Name="clone_child" NodeColour="4287927444">
+            <Nodes>
+              <Node ID="DynamicEQ5" FactoryPath="project.DynamicEQ" Bypassed="0"
+                    Name="DynamicEQ">
+                <Parameters>
+                  <Parameter MinValue="-100.0" MaxValue="0.0" SkewFactor="5.422270774841309"
+                             ID="Threshold" DefaultValue="-53.97529983520508"/>
+                  <Parameter MinValue="1.0" MaxValue="32.0" ID="Ratio" DefaultValue="1"/>
+                  <Parameter MinValue="0.0" MaxValue="250.0" SkewFactor="0.3868528008460999"
+                             ID="Attack" DefaultValue="10.0"/>
+                  <Parameter MinValue="0.0" MaxValue="300.0" ID="Release" DefaultValue="50.0"/>
+                  <Parameter MinValue="0.0" MaxValue="1.0" ID="Smoothing" DefaultValue="0.0"/>
+                  <Parameter MinValue="20.0" MaxValue="10000.0" ID="Frequency" DefaultValue="0.4902499914169312"
+                             Automated="1" SkewFactor="0.5"/>
+                </Parameters>
+                <ComplexData>
+                  <Filters>
+                    <Filter Index="0"/>
+                  </Filters>
+                </ComplexData>
+              </Node>
+            </Nodes>
+            <Parameters/>
+          </Node>
+          <Node ID="clone_child6" FactoryPath="container.chain" Bypassed="0"
+                Name="clone_child" NodeColour="4287927444">
+            <Nodes>
+              <Node ID="DynamicEQ6" FactoryPath="project.DynamicEQ" Bypassed="0"
+                    Name="DynamicEQ">
+                <Parameters>
+                  <Parameter MinValue="-100.0" MaxValue="0.0" SkewFactor="5.422270774841309"
+                             ID="Threshold" DefaultValue="-53.97529983520508"/>
+                  <Parameter MinValue="1.0" MaxValue="32.0" ID="Ratio" DefaultValue="1"/>
+                  <Parameter MinValue="0.0" MaxValue="250.0" SkewFactor="0.3868528008460999"
+                             ID="Attack" DefaultValue="10.0"/>
+                  <Parameter MinValue="0.0" MaxValue="300.0" ID="Release" DefaultValue="50.0"/>
+                  <Parameter MinValue="0.0" MaxValue="1.0" ID="Smoothing" DefaultValue="0.0"/>
+                  <Parameter MinValue="20.0" MaxValue="10000.0" ID="Frequency" DefaultValue="0.4902499914169312"
+                             Automated="1" SkewFactor="0.5"/>
+                </Parameters>
+                <ComplexData>
+                  <Filters>
+                    <Filter Index="0"/>
+                  </Filters>
+                </ComplexData>
+              </Node>
+            </Nodes>
+            <Parameters/>
+          </Node>
+          <Node ID="clone_child7" FactoryPath="container.chain" Bypassed="0"
+                Name="clone_child" NodeColour="4287927444">
+            <Nodes>
+              <Node ID="DynamicEQ7" FactoryPath="project.DynamicEQ" Bypassed="0"
+                    Name="DynamicEQ">
+                <Parameters>
+                  <Parameter MinValue="-100.0" MaxValue="0.0" SkewFactor="5.422270774841309"
+                             ID="Threshold" DefaultValue="-53.97529983520508"/>
+                  <Parameter MinValue="1.0" MaxValue="32.0" ID="Ratio" DefaultValue="1"/>
+                  <Parameter MinValue="0.0" MaxValue="250.0" SkewFactor="0.3868528008460999"
+                             ID="Attack" DefaultValue="10.0"/>
+                  <Parameter MinValue="0.0" MaxValue="300.0" ID="Release" DefaultValue="50.0"/>
+                  <Parameter MinValue="0.0" MaxValue="1.0" ID="Smoothing" DefaultValue="0.0"/>
+                  <Parameter MinValue="20.0" MaxValue="10000.0" ID="Frequency" DefaultValue="0.4902499914169312"
+                             Automated="1" SkewFactor="0.5"/>
+                </Parameters>
+                <ComplexData>
+                  <Filters>
+                    <Filter Index="0"/>
+                  </Filters>
+                </ComplexData>
+              </Node>
+            </Nodes>
+            <Parameters/>
+          </Node>
+          <Node ID="clone_child8" FactoryPath="container.chain" Bypassed="0"
+                Name="clone_child" NodeColour="4287927444">
+            <Nodes>
+              <Node ID="DynamicEQ8" FactoryPath="project.DynamicEQ" Bypassed="0"
+                    Name="DynamicEQ">
+                <Parameters>
+                  <Parameter MinValue="-100.0" MaxValue="0.0" SkewFactor="5.422270774841309"
+                             ID="Threshold" DefaultValue="-53.97529983520508"/>
+                  <Parameter MinValue="1.0" MaxValue="32.0" ID="Ratio" DefaultValue="1"/>
+                  <Parameter MinValue="0.0" MaxValue="250.0" SkewFactor="0.3868528008460999"
+                             ID="Attack" DefaultValue="10.0"/>
+                  <Parameter MinValue="0.0" MaxValue="300.0" ID="Release" DefaultValue="50.0"/>
+                  <Parameter MinValue="0.0" MaxValue="1.0" ID="Smoothing" DefaultValue="0.0"/>
+                  <Parameter MinValue="20.0" MaxValue="10000.0" ID="Frequency" DefaultValue="0.4902499914169312"
+                             Automated="1" SkewFactor="0.5"/>
+                </Parameters>
+                <ComplexData>
+                  <Filters>
+                    <Filter Index="0"/>
+                  </Filters>
+                </ComplexData>
+              </Node>
+            </Nodes>
+            <Parameters/>
+          </Node>
+          <Node ID="clone_child9" FactoryPath="container.chain" Bypassed="0"
+                Name="clone_child" NodeColour="4287927444">
+            <Nodes>
+              <Node ID="DynamicEQ9" FactoryPath="project.DynamicEQ" Bypassed="0"
+                    Name="DynamicEQ">
+                <Parameters>
+                  <Parameter MinValue="-100.0" MaxValue="0.0" SkewFactor="5.422270774841309"
+                             ID="Threshold" DefaultValue="-53.97529983520508"/>
+                  <Parameter MinValue="1.0" MaxValue="32.0" ID="Ratio" DefaultValue="1"/>
+                  <Parameter MinValue="0.0" MaxValue="250.0" SkewFactor="0.3868528008460999"
+                             ID="Attack" DefaultValue="10.0"/>
+                  <Parameter MinValue="0.0" MaxValue="300.0" ID="Release" DefaultValue="50.0"/>
+                  <Parameter MinValue="0.0" MaxValue="1.0" ID="Smoothing" DefaultValue="0.0"/>
+                  <Parameter MinValue="20.0" MaxValue="10000.0" ID="Frequency" DefaultValue="0.4902499914169312"
+                             Automated="1" SkewFactor="0.5"/>
+                </Parameters>
+                <ComplexData>
+                  <Filters>
+                    <Filter Index="0"/>
+                  </Filters>
+                </ComplexData>
+              </Node>
+            </Nodes>
+            <Parameters/>
+          </Node>
+          <Node ID="clone_child10" FactoryPath="container.chain" Bypassed="0"
+                Name="clone_child" NodeColour="4287927444">
+            <Nodes>
+              <Node ID="DynamicEQ10" FactoryPath="project.DynamicEQ" Bypassed="0"
+                    Name="DynamicEQ">
+                <Parameters>
+                  <Parameter MinValue="-100.0" MaxValue="0.0" SkewFactor="5.422270774841309"
+                             ID="Threshold" DefaultValue="-53.97529983520508"/>
+                  <Parameter MinValue="1.0" MaxValue="32.0" ID="Ratio" DefaultValue="1"/>
+                  <Parameter MinValue="0.0" MaxValue="250.0" SkewFactor="0.3868528008460999"
+                             ID="Attack" DefaultValue="10.0"/>
+                  <Parameter MinValue="0.0" MaxValue="300.0" ID="Release" DefaultValue="50.0"/>
+                  <Parameter MinValue="0.0" MaxValue="1.0" ID="Smoothing" DefaultValue="0.0"/>
+                  <Parameter MinValue="20.0" MaxValue="10000.0" ID="Frequency" DefaultValue="0.4902499914169312"
+                             Automated="1" SkewFactor="0.5"/>
+                </Parameters>
+                <ComplexData>
+                  <Filters>
+                    <Filter Index="0"/>
+                  </Filters>
+                </ComplexData>
+              </Node>
+            </Nodes>
+            <Parameters/>
+          </Node>
+          <Node ID="clone_child11" FactoryPath="container.chain" Bypassed="0"
+                Name="clone_child" NodeColour="4287927444">
+            <Nodes>
+              <Node ID="DynamicEQ11" FactoryPath="project.DynamicEQ" Bypassed="0"
+                    Name="DynamicEQ">
+                <Parameters>
+                  <Parameter MinValue="-100.0" MaxValue="0.0" SkewFactor="5.422270774841309"
+                             ID="Threshold" DefaultValue="-53.97529983520508"/>
+                  <Parameter MinValue="1.0" MaxValue="32.0" ID="Ratio" DefaultValue="1"/>
+                  <Parameter MinValue="0.0" MaxValue="250.0" SkewFactor="0.3868528008460999"
+                             ID="Attack" DefaultValue="10.0"/>
+                  <Parameter MinValue="0.0" MaxValue="300.0" ID="Release" DefaultValue="50.0"/>
+                  <Parameter MinValue="0.0" MaxValue="1.0" ID="Smoothing" DefaultValue="0.0"/>
+                  <Parameter MinValue="20.0" MaxValue="10000.0" ID="Frequency" DefaultValue="0.4902499914169312"
+                             Automated="1" SkewFactor="0.5"/>
+                </Parameters>
+                <ComplexData>
+                  <Filters>
+                    <Filter Index="0"/>
+                  </Filters>
+                </ComplexData>
+              </Node>
+            </Nodes>
+            <Parameters/>
+          </Node>
+          <Node ID="clone_child12" FactoryPath="container.chain" Bypassed="0"
+                Name="clone_child" NodeColour="4287927444">
+            <Nodes>
+              <Node ID="DynamicEQ12" FactoryPath="project.DynamicEQ" Bypassed="0"
+                    Name="DynamicEQ">
+                <Parameters>
+                  <Parameter MinValue="-100.0" MaxValue="0.0" SkewFactor="5.422270774841309"
+                             ID="Threshold" DefaultValue="-53.97529983520508"/>
+                  <Parameter MinValue="1.0" MaxValue="32.0" ID="Ratio" DefaultValue="1"/>
+                  <Parameter MinValue="0.0" MaxValue="250.0" SkewFactor="0.3868528008460999"
+                             ID="Attack" DefaultValue="10.0"/>
+                  <Parameter MinValue="0.0" MaxValue="300.0" ID="Release" DefaultValue="50.0"/>
+                  <Parameter MinValue="0.0" MaxValue="1.0" ID="Smoothing" DefaultValue="0.0"/>
+                  <Parameter MinValue="20.0" MaxValue="10000.0" ID="Frequency" DefaultValue="0.4902499914169312"
+                             Automated="1" SkewFactor="0.5"/>
+                </Parameters>
+                <ComplexData>
+                  <Filters>
+                    <Filter Index="0"/>
+                  </Filters>
+                </ComplexData>
+              </Node>
+            </Nodes>
+            <Parameters/>
+          </Node>
+          <Node ID="clone_child13" FactoryPath="container.chain" Bypassed="0"
+                Name="clone_child" NodeColour="4287927444">
+            <Nodes>
+              <Node ID="DynamicEQ13" FactoryPath="project.DynamicEQ" Bypassed="0"
+                    Name="DynamicEQ">
+                <Parameters>
+                  <Parameter MinValue="-100.0" MaxValue="0.0" SkewFactor="5.422270774841309"
+                             ID="Threshold" DefaultValue="-53.97529983520508"/>
+                  <Parameter MinValue="1.0" MaxValue="32.0" ID="Ratio" DefaultValue="1"/>
+                  <Parameter MinValue="0.0" MaxValue="250.0" SkewFactor="0.3868528008460999"
+                             ID="Attack" DefaultValue="10.0"/>
+                  <Parameter MinValue="0.0" MaxValue="300.0" ID="Release" DefaultValue="50.0"/>
+                  <Parameter MinValue="0.0" MaxValue="1.0" ID="Smoothing" DefaultValue="0.0"/>
+                  <Parameter MinValue="20.0" MaxValue="10000.0" ID="Frequency" DefaultValue="0.4902499914169312"
+                             Automated="1" SkewFactor="0.5"/>
+                </Parameters>
+                <ComplexData>
+                  <Filters>
+                    <Filter Index="0"/>
+                  </Filters>
+                </ComplexData>
+              </Node>
+            </Nodes>
+            <Parameters/>
+          </Node>
+          <Node ID="clone_child14" FactoryPath="container.chain" Bypassed="0"
+                Name="clone_child" NodeColour="4287927444">
+            <Nodes>
+              <Node ID="DynamicEQ14" FactoryPath="project.DynamicEQ" Bypassed="0"
+                    Name="DynamicEQ">
+                <Parameters>
+                  <Parameter MinValue="-100.0" MaxValue="0.0" SkewFactor="5.422270774841309"
+                             ID="Threshold" DefaultValue="-53.97529983520508"/>
+                  <Parameter MinValue="1.0" MaxValue="32.0" ID="Ratio" DefaultValue="1"/>
+                  <Parameter MinValue="0.0" MaxValue="250.0" SkewFactor="0.3868528008460999"
+                             ID="Attack" DefaultValue="10.0"/>
+                  <Parameter MinValue="0.0" MaxValue="300.0" ID="Release" DefaultValue="50.0"/>
+                  <Parameter MinValue="0.0" MaxValue="1.0" ID="Smoothing" DefaultValue="0.0"/>
+                  <Parameter MinValue="20.0" MaxValue="10000.0" ID="Frequency" DefaultValue="0.4902499914169312"
+                             Automated="1" SkewFactor="0.5"/>
+                </Parameters>
+                <ComplexData>
+                  <Filters>
+                    <Filter Index="0"/>
+                  </Filters>
+                </ComplexData>
+              </Node>
+            </Nodes>
+            <Parameters/>
+          </Node>
+          <Node ID="clone_child15" FactoryPath="container.chain" Bypassed="0"
+                Name="clone_child" NodeColour="4287927444">
+            <Nodes>
+              <Node ID="DynamicEQ15" FactoryPath="project.DynamicEQ" Bypassed="0"
+                    Name="DynamicEQ">
+                <Parameters>
+                  <Parameter MinValue="-100.0" MaxValue="0.0" SkewFactor="5.422270774841309"
+                             ID="Threshold" DefaultValue="-53.97529983520508"/>
+                  <Parameter MinValue="1.0" MaxValue="32.0" ID="Ratio" DefaultValue="1"/>
+                  <Parameter MinValue="0.0" MaxValue="250.0" SkewFactor="0.3868528008460999"
+                             ID="Attack" DefaultValue="10.0"/>
+                  <Parameter MinValue="0.0" MaxValue="300.0" ID="Release" DefaultValue="50.0"/>
+                  <Parameter MinValue="0.0" MaxValue="1.0" ID="Smoothing" DefaultValue="0.0"/>
+                  <Parameter MinValue="20.0" MaxValue="10000.0" ID="Frequency" DefaultValue="0.4902499914169312"
+                             Automated="1" SkewFactor="0.5"/>
+                </Parameters>
+                <ComplexData>
+                  <Filters>
+                    <Filter Index="0"/>
+                  </Filters>
+                </ComplexData>
+              </Node>
+            </Nodes>
+            <Parameters/>
+          </Node>
+        </Nodes>
+        <Parameters>
+          <Parameter MinValue="1.0" MaxValue="16" StepSize="1.0" ID="NumClones" Value="16.0"
+                     DefaultValue="1.0"/>
+          <Parameter MinValue="0.0" MaxValue="2.0" StepSize="1.0" ID="SplitSignal"
+                     Value="0.0" DefaultValue="2.0"/>
+        </Parameters>
+      </Node>
+    </Nodes>
+    <Parameters>
+      <Parameter ID="Threshold" MinValue="-100.0" MaxValue="0.0" Value="0.0" DefaultValue="1.0"
+                 SkewFactor="5.422270774841309">
+        <Connections>
+          <Connection NodeId="clone_forward" ParameterId="Value"/>
+        </Connections>
+      </Parameter>
+      <Parameter ID="Ratio" MinValue="1.0" MaxValue="32.0" Value="1.0">
+        <Connections>
+          <Connection NodeId="clone_forward4" ParameterId="Value"/>
+        </Connections>
+      </Parameter>
+      <Parameter ID="Attack" MinValue="1.0" MaxValue="300.0" Value="1.0">
+        <Connections>
+          <Connection NodeId="clone_forward3" ParameterId="Value"/>
+        </Connections>
+      </Parameter>
+      <Parameter ID="Release" MinValue="1.0" MaxValue="300.0" Value="1.0">
+        <Connections>
+          <Connection NodeId="clone_forward2" ParameterId="Value"/>
+        </Connections>
+      </Parameter>
+      <Parameter ID="Smoothing" MinValue="0.0" MaxValue="1.0" Value="1.0">
+        <Connections>
+          <Connection NodeId="clone_forward1" ParameterId="Value"/>
+        </Connections>
+      </Parameter>
+    </Parameters>
+  </Node>
+</Network>
